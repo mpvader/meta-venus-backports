@@ -9,11 +9,13 @@ HOMEPAGE = "https://github.com/samuelcolvin/pydantic"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=09280955509d1c4ca14bae02f21d49a6"
 
-inherit python_hatchling ptest-python-pytest
+inherit python_hatchling
 
 SRCREV = "bd2d0dd0137dfa1a8fdff2529b9dfb1547980150"
 PV .= "+git"
 SRC_URI = "git://github.com/pydantic/pydantic;protocol=https;branch=v2.12-fixes"
+SRC_URI += "file://0001-build-with-the-hatchling-of-scarthgap.patch"
+S = "${WORKDIR}/git"
 DEPENDS += "python3-hatch-fancy-pypi-readme-native"
 
 CVE_PRODUCT = "pydantic:pydantic"

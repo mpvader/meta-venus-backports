@@ -1,0 +1,26 @@
+From: Matthijs Vader <mvader@victronenergy.com>
+Subject: [PATCH] build with the hatchling of scarthgap
+
+The hatchling of scarthgap wants license-files as a table, and its
+trove-classifiers is too old to know Python 3.14.
+
+Upstream-Status: Inappropriate [older build tools]
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -21,7 +21,6 @@
+     {name = 'Douwe Maan', email = 'hi@douwe.me'},
+ ]
+ license = 'MIT'
+-license-files = ['LICENSE']
+ classifiers = [
+     'Development Status :: 5 - Production/Stable',
+     'Programming Language :: Python',
+@@ -34,7 +33,6 @@
+     'Programming Language :: Python :: 3.11',
+     'Programming Language :: Python :: 3.12',
+     'Programming Language :: Python :: 3.13',
+-    'Programming Language :: Python :: 3.14',
+     'Intended Audience :: Developers',
+     'Intended Audience :: Information Technology',
+     'Operating System :: OS Independent',
