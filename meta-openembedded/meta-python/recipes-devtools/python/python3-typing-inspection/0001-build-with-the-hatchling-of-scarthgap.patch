@@ -1,0 +1,26 @@
+From: Matthijs Vader <mvader@victronenergy.com>
+Subject: [PATCH] build with the hatchling of scarthgap
+
+The hatchling of scarthgap wants license-files as a table, and its
+trove-classifiers is too old to know Python 3.14.
+
+Upstream-Status: Inappropriate [older build tools]
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,7 +6,6 @@
+ name = 'typing-inspection'
+ version = '0.4.2'
+ license = "MIT"
+-license-files = ['LICENSE']
+ description = 'Runtime typing introspection tools'
+ authors = [
+     {name = 'Victorien Plot', email = 'contact@vctrn.dev'},
+@@ -23,7 +22,6 @@
+     'Programming Language :: Python :: 3.11',
+     'Programming Language :: Python :: 3.12',
+     'Programming Language :: Python :: 3.13',
+-    'Programming Language :: Python :: 3.14',
+     'Typing :: Typed',
+     'Intended Audience :: Developers',
+     'Topic :: Software Development :: Libraries :: Python Modules',

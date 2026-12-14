@@ -116,11 +116,12 @@ SRC_URI += "crate://crates.io/ahash/0.8.12 \
            crate://crates.io/zerovec/0.10.4 \
            crate://crates.io/zerovec-derive/0.10.3 \
            "
+SRC_URI += "file://0001-build-with-the-maturin-of-scarthgap.patch"
 SRC_URI[sha256sum] = "08daa51ea16ad373ffd5e7606252cc32f07bc72b28284b6bc9c6df804816476e"
 
 DEPENDS = "python3-maturin-native python3-typing-extensions"
 
-inherit pypi cargo-update-recipe-crates python_maturin ptest-python-pytest
+inherit pypi cargo-update-recipe-crates python_maturin
 
 PYPI_PACKAGE = "pydantic_core"
 UPSTREAM_CHECK_PYPI_PACKAGE = "${PYPI_PACKAGE}"
@@ -153,3 +154,6 @@ do_install_ptest:append () {
 }
 
 BBCLASSEXTEND = "native nativesdk"
+
+# scarthgap has older build tools than this version asks for
+PEP517_BUILD_OPTS = "--skip-dependency-check"
