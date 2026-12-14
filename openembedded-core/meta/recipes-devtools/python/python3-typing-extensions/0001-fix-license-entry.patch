@@ -1,0 +1,27 @@
+From: Matthijs Vader <mvader@victronenergy.com>
+Subject: [PATCH] build with the flit_core of scarthgap
+
+typing-extensions asks for flit_core 3.11 for the license as a string
+(PEP 639). The flit_core of scarthgap, 3.9.0, wants it as a table.
+
+Upstream-Status: Inappropriate [older flit_core]
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ # Build system requirements.
+ [build-system]
+-requires = ["flit_core >=3.11,<4"]
++requires = ["flit_core >=3.9,<4"]
+ build-backend = "flit_core.buildapi"
+ 
+@@ -10,8 +10,7 @@
+ description = "Backported and Experimental Type Hints for Python 3.9+"
+ readme = "README.md"
+ requires-python = ">=3.9"
+-license = "PSF-2.0"
+-license-files = ["LICENSE"]
++license = {text = "PSF-2.0"}
+ keywords = [
+     "annotations",
+     "backport",
