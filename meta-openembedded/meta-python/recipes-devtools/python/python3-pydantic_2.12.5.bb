@@ -37,7 +37,6 @@ RDEPENDS:${PN} += "\
     python3-pydantic-core \
     python3-typing-extensions \
     python3-typing-inspection \
-    python3-tzdata \
     python3-zoneinfo \
 "
 
